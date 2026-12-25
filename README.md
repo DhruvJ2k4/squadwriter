@@ -1,31 +1,29 @@
-<p><img src=".github/readme/banner.svg" width="100%" alt="squadwriter, with lines of its own code being added and removed"></p>
+# SquadWriter
 
-A shared editor for the long instructions you give an AI. My team at work writes these prompts together, so this keeps every version, shows exactly which words changed, and lets people suggest edits without overwriting each other.
+Three teammates can each have a good edit for the same line. I built SquadWriter to let them draft independently, review the differences and put the final merge in one person’s hands.
 
-[How it works](#how-it-works) &nbsp; [Run it](#run-it) &nbsp; [What's missing](#what-it-cant-do-yet)
+[![An example revision to the rule for answering a pricing question](.github/readme/diff.svg)](https://dhruvj2k4.github.io/work/squadwriter/)
 
-**June 2026: internal tool.** The code is public. Sign-in is limited to my team's email addresses until you change one line.
+**[Review a sample change](https://dhruvj2k4.github.io/work/squadwriter/)** · [Read the merge logic](src/components/session/MergeView.tsx) · [Set up a workspace](#run-it)
 
-<p><img src=".github/readme/editor.jpg" width="100%" alt="The editor, with a prompt split into stages"></p>
+The sample is public. The hosted workspace uses team email sign-in.
 
-<p><sub>The real editor, filled with a sample prompt.</sub></p>
+## Who can change what?
 
-## What makes it different from a shared document
-
-| In a shared document | Here |
+| Decision | SquadWriter |
 |---|---|
-| Anyone can change anything | Only the owner edits. Everyone else comments or suggests, and the owner accepts or rejects |
-| History is one long list | Save a version when it matters, then compare any two side by side, word by word |
-| Everyone types into the same copy | In a live session each person works on their own copy, and the owner merges them line by line at the end |
-| Text is just text | It knows about stages, variables and JSON settings, and counts tokens as you type |
+| Who owns the draft? | Only the owner edits. Everyone else comments or suggests, and the owner accepts or rejects |
+| Which changes matter? | Save a version when it matters, then compare any two side by side, word by word |
+| How do parallel edits work? | In a live session each person works on their own copy, and the owner merges them line by line at the end |
+| What does the editor understand? | It knows about stages, variables and JSON settings, and counts tokens as you type |
 
 <p><img src=".github/readme/compare.jpg" width="100%" alt="Two versions of a prompt side by side, with the changed words marked"></p>
 
 <p><sub>Comparing two versions of the same sample prompt.</sub></p>
 
-## How it works
+## Where the rules live
 
-It's a web app that talks straight to a Postgres database on Supabase. There's no server of mine in between, so the rules about who may change what live in the database itself. Even someone who skips the app and calls the database directly can't edit a prompt they don't own.
+The React client talks directly to Supabase. Postgres row-level security policies define access, so the owner and reviewer roles are enforced at the database boundary.
 
 | Read first | What's in it |
 |---|---|
@@ -42,7 +40,7 @@ You need Node and a free [Supabase](https://supabase.com/) project.
 ```bash
 git clone https://github.com/DhruvJ2k4/squadwriter.git
 cd squadwriter
-npm install
+npm ci --legacy-peer-deps
 cp .env.example .env.local     # add your Supabase address and public key
 npm run dev
 ```
@@ -53,14 +51,10 @@ npm run dev
 
 `npm run build` checks the types and builds the site. It's a plain static site, so any host works.
 
-## What it can't do yet
+## Review checklist
 
-- There are no automated tests.
-- Two people can't type in the same copy at the same moment. That's on purpose, but it's not for everyone.
-- It stores and compares prompts. It doesn't run them. For that, see [bot-conversation-lab](https://github.com/DhruvJ2k4/bot-conversation-lab).
+Use two accounts in a test workspace. Have a reviewer suggest an edit, verify that the original remains intact and accept the proposal as the owner. Compare the resulting version to the previous one.
 
-There's no licence file yet, so please ask before you reuse any of it.
+Live sessions use a separate copy per participant. SquadWriter handles authoring and version history. [Conversation Lab](https://github.com/DhruvJ2k4/bot-conversation-lab) is a separate project for reviewing assistant behavior.
 
----
-
-More by dhruv: [bot-conversation-lab](https://github.com/DhruvJ2k4/bot-conversation-lab) tests a prompt by letting two bots talk, and [KnowledgeGraph-RAG](https://github.com/DhruvJ2k4/KnowledgeGraph-RAG) answers questions about your PDFs.
+Please ask before reusing this code.
