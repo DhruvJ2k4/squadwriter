@@ -1,10 +1,16 @@
 # SquadWriter
 
+<a href="https://dhruvj2k4.github.io/#print-squadwriter"><img align="left" width="148" src=".github/readme/squadwriter.png" alt="An annotated draft with a red pencil"></a>
+
 Three teammates can each have a good edit for the same line. I built SquadWriter to let them draft independently, review the differences and put the final merge in one person’s hands.
+
+[Why I gave the final decision to one person](https://dhruvj2k4.github.io/#print-squadwriter) · [Try reviewing two versions](https://dhruvj2k4.github.io/work/squadwriter/)
+
+<br clear="left">
 
 [![An example revision to the rule for answering a pricing question](.github/readme/diff.svg)](https://dhruvj2k4.github.io/work/squadwriter/)
 
-**[Review a sample change](https://dhruvj2k4.github.io/work/squadwriter/)** · [Read the merge logic](src/components/session/MergeView.tsx) · [Set up a workspace](#run-it)
+[Read the merge logic](src/components/session/MergeView.tsx) · [Set up a workspace](#run-it)
 
 The sample is public. The hosted workspace uses team email sign-in.
 
