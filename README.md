@@ -1,10 +1,10 @@
 # SquadWriter
 
-<a href="https://dhruvj2k4.github.io/#print-squadwriter"><img align="left" width="148" src=".github/readme/squadwriter.png" alt="An annotated draft with a red pencil"></a>
+<a href="https://dhruvj2k4.github.io/work/squadwriter/"><img align="left" width="148" src=".github/readme/squadwriter.png" alt="An annotated draft with a red pencil"></a>
 
 Three teammates can each have a good edit for the same line. I built SquadWriter to let them draft independently, review the differences and put the final merge in one person’s hands.
 
-[Why I gave the final decision to one person](https://dhruvj2k4.github.io/#print-squadwriter) · [Try reviewing two versions](https://dhruvj2k4.github.io/work/squadwriter/)
+[Try reviewing two versions](https://dhruvj2k4.github.io/work/squadwriter/)
 
 <br clear="left">
 
